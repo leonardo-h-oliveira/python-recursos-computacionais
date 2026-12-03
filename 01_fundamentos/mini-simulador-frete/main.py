@@ -1,48 +1,48 @@
-"""Simulador didático com tarifas fictícias, em reais."""
+"""Estimate shipping in Brazilian reais using fictional rates."""
 
 from math import isfinite
 
 
-def calcular_frete(peso_kg, destino, expresso):
-    """Aplica a tarifa base e os adicionais, sem ler dados do terminal."""
-    if not isfinite(peso_kg) or not 0 < peso_kg <= 20:
-        raise ValueError("O peso deve ser maior que zero e de até 20 kg.")
+def calculate_shipping(weight_kg, destination, express):
+    """Apply base rates and surcharges without reading from the terminal."""
+    if not isfinite(weight_kg) or not 0 < weight_kg <= 20:
+        raise ValueError("Weight must be greater than zero and at most 20 kg.")
 
-    if destino == "local":
-        tarifa = 12
-    elif destino == "regional":
-        tarifa = 20
+    if destination == "local":
+        rate = 12
+    elif destination == "regional":
+        rate = 20
     else:
-        raise ValueError("Escolha o destino local ou regional.")
+        raise ValueError("Choose a local or regional destination.")
 
-    if peso_kg > 5:
-        tarifa += 8
-    if expresso:
-        tarifa += 10
+    if weight_kg > 5:
+        rate += 8
+    if express:
+        rate += 10
 
-    return tarifa
+    return rate
 
 
 def main():
     try:
-        texto_peso = input("Peso do pacote (kg): ").strip().replace(",", ".")
+        weight_text = input("Package weight (kg): ").strip().replace(",", ".")
         try:
-            peso_kg = float(texto_peso)
+            weight_kg = float(weight_text)
         except ValueError:
-            raise ValueError("Digite um peso numérico.") from None
+            raise ValueError("Enter a numeric weight.") from None
 
-        destino = input("Destino (local/regional): ").strip().lower()
-        opcao = input("Entrega expressa (s/n): ").strip().lower()
-        if opcao not in ("s", "n"):
-            raise ValueError("Responda s ou n para entrega expressa.")
+        destination = input("Destination (local/regional): ").strip().lower()
+        choice = input("Express delivery (y/n): ").strip().lower()
+        if choice not in ("y", "n"):
+            raise ValueError("Answer y or n for express delivery.")
 
-        tarifa = calcular_frete(peso_kg, destino, expresso=(opcao == "s"))
-    except ValueError as erro:
-        print(f"Erro: {erro}")
+        rate = calculate_shipping(weight_kg, destination, express=(choice == "y"))
+    except ValueError as error:
+        print(f"Error: {error}")
         return 1
 
-    valor = f"{tarifa:.2f}".replace(".", ",")
-    print(f"Frete simulado: R$ {valor}")
+    amount = f"{rate:.2f}".replace(".", ",")
+    print(f"Estimated shipping: R$ {amount}")
     return 0
 
 

@@ -1,18 +1,18 @@
-# Mini-simulador de frete
+# Shipping Cost Simulator
 
-Prática de fundamentos: leia texto no terminal, converta peso para número e use condições para montar uma tarifa **fictícia**. Não é cotação de transportadora.
+Practice reading terminal input, converting text to numbers, and applying conditional rules. All rates are fictional; this is not a carrier quote.
 
-| Regra | Valor |
+| Rule | Rate |
 | --- | ---: |
-| Destino local | R$ 12,00 |
-| Destino regional | R$ 20,00 |
-| Pacote com mais de 5 kg | + R$ 8,00 |
-| Entrega expressa | + R$ 10,00 |
+| Local destination | R$ 12,00 |
+| Regional destination | R$ 20,00 |
+| Package over 5 kg | + R$ 8,00 |
+| Express delivery | + R$ 10,00 |
 
-O peso deve ser positivo e de até 20 kg. O programa aceita ponto ou vírgula como separador decimal.
+Weight must be greater than zero and at most 20 kg. Input accepts a dot or a comma as the decimal separator.
 
-**Exemplo:** nesta pasta, rode `py main.py` e informe, nesta ordem, `5,5`, `regional` e `s`. A saída deve ser `Frete simulado: R$ 38,00`.
+Run `python main.py` in this folder and enter `5,5`, `regional`, and `y`. The result should be `Estimated shipping: R$ 38,00`.
 
-**Testes:** `py -B -m unittest discover -s tests -v`. Em Linux ou macOS, substitua `py` por `python3`.
+Run the tests with `python -B -m unittest discover -s tests -v`. On Windows, use `py` if that is how you start Python.
 
-**Desafio:** adicione um destino nacional com tarifa base de R$ 30,00. Escreva um teste para provar que um pacote nacional de 5 kg usa só a tarifa base quando a entrega não é expressa.
+**Try it yourself:** Add a national destination with a base rate of R$ 30,00. Write a test showing that a 5 kg national package with standard delivery costs exactly the base rate.

@@ -1,39 +1,33 @@
-# Mini Registro de Entregas
+# Delivery Log
 
-Cadastra e lista entregas fictícias em um CSV. Exercita `with`, leitura, gravação no modo de acréscimo e validação de dados.
+Add and list fictional deliveries in a CSV file. Practice resource handling with `with`, reading and appending rows, and validating data.
 
-## Como usar
+## Run
 
-Na pasta deste projeto, com Python 3:
-
-```text
-python main.py --arquivo exemplo.csv listar
-```
-
-A saída mostra uma entrega por linha:
+In this folder:
 
 ```text
-2026-12-01 | E-001 | Centro
-2026-12-02 | E-002 | Jardim das Flores
+python main.py --file example.csv list
 ```
 
-Para gravar, use **outro arquivo**. O exemplo é protegido contra gravação pelo programa:
+Expected output:
 
 ```text
-python main.py --arquivo treino.csv adicionar 2026-12-03 E-003 "Jardim, setor 1"
-python main.py --arquivo treino.csv listar
+2026-12-01 | E-001 | Downtown
+2026-12-02 | E-002 | Oak Gardens
 ```
 
-Entrada ao cadastrar: data em `AAAA-MM-DD`, código único do pedido e bairro. O programa cria o cabeçalho `data,pedido,bairro` no primeiro cadastro e não substitui os registros anteriores. O módulo `csv` põe aspas quando um campo contém vírgula. Use dados fictícios, sem nomes, telefones ou endereços de clientes.
-
-## Testes
+Use a different file to add deliveries. The program does not let you add rows to `example.csv`.
 
 ```text
-python -B -m unittest discover -s tests
+python main.py --file practice.csv add 2026-12-03 E-003 "Gardens, sector 1"
+python main.py --file practice.csv list
 ```
 
-Os testes escrevem apenas em diretórios temporários, não em `exemplo.csv`. No Windows, substitua `python` por `py` se esse for o comando da sua instalação.
+The inputs are a date in `YYYY-MM-DD` format, a unique order ID, and a neighborhood. The first entry creates the `date,order_id,neighborhood` header without overwriting earlier records. The CSV module quotes fields containing commas. Use only fictional records without customer contact or address information.
 
-## Faça você
+## Test
 
-Adicione o filtro opcional `listar --bairro Centro`. Planeje um teste para um bairro que existe e outro para um bairro que não aparece no arquivo.
+Run `python -B -m unittest discover -s tests -v`. The tests only write to temporary directories. On Windows, use `py` if that is how you start Python.
+
+**Try it yourself:** Add an optional `list --neighborhood Downtown` filter. Test a neighborhood that appears in the file and one that does not.

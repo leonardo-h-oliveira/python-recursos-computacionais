@@ -1,25 +1,25 @@
-"""Interface de terminal para o rateio de uma despesa."""
+"""Command-line interface for splitting a bill in cents."""
 
 import argparse
 
-from rateio import dividir_conta, formatar_reais, ler_centavos
+from bill_split import format_reais, parse_cents, split_bill
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Divida uma despesa em centavos.")
-    parser.add_argument("total", help="Total em reais, sem separador de milhar (ex.: 10,00)")
-    parser.add_argument("pessoas", type=int, help="Quantidade de pessoas")
+    parser = argparse.ArgumentParser(description="Split a bill in cents.")
+    parser.add_argument("total", help="Total in reais, with no thousands separator (e.g. 10.00)")
+    parser.add_argument("people", type=int, help="Number of people")
     args = parser.parse_args()
 
     try:
-        total = ler_centavos(args.total)
-        cotas = dividir_conta(total, args.pessoas)
-    except ValueError as erro:
-        parser.error(str(erro))
+        total = parse_cents(args.total)
+        shares = split_bill(total, args.people)
+    except ValueError as error:
+        parser.error(str(error))
 
-    for numero, cota in enumerate(cotas, start=1):
-        print(f"Pessoa {numero}: {formatar_reais(cota)}")
-    print(f"Total: {formatar_reais(sum(cotas))}")
+    for number, share in enumerate(shares, start=1):
+        print(f"Person {number}: {format_reais(share)}")
+    print(f"Total: {format_reais(sum(shares))}")
 
 
 if __name__ == "__main__":

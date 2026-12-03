@@ -1,16 +1,11 @@
-# Boletim de uma turma
+# Class Report Card
 
-Projeto de estudo novo. Ele parte da ideia do exercício de média e acrescenta uma regra de frequência e um relatório da turma. Os dados e as regras são fictícios e não representam a UNIFAL-MG.
+A new practice project based on the original grade-average exercise. It adds an attendance rule and produces a class report. All data and thresholds are fictional and do not represent UNIFAL-MG policy.
 
-## Rodar
+Run `python main.py` in this folder. The demonstration uses three students from `SAMPLE_CLASS` and prints each average, status, and the summary `Passed: 1/3`.
 
-Nesta pasta, no terminal do Windows:
+Passing requires at least 75% attendance and a grade average of at least 6.0 out of 10. If a student falls below both thresholds, the result cites attendance first.
 
-```powershell
-py main.py
-py -m unittest discover -s tests
-```
+Run the tests with `python -B -m unittest discover -s tests -v`. On Windows, use `py` if that is how you start Python. No third-party dependencies are required.
 
-A demonstração recebe três alunos definidos em `TURMA_EXEMPLO` e imprime média, situação e `Aprovados: 1/3`. A frequência mínima é 75% e a média mínima é 6,0; se as duas falharem, o programa informa primeiro a frequência. Não há dependências externas.
-
-**Desafio:** acrescente uma situação de recuperação para alunos com frequência suficiente e média entre 4 e 6. Antes de mudar a regra, defina o tratamento dos limites e escreva os testes.
+**Try it yourself:** Add a retake status for students with sufficient attendance and an average between 4 and 6. Define how to handle both boundaries and write tests before changing the rule.

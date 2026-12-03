@@ -1,18 +1,18 @@
-# Mini-estoque
+# Inventory Tracker
 
-Prática de estruturas de dados: um **dicionário** guarda produtos por código, e uma **lista** guarda movimentos em ordem. Os dados começam vazios e desaparecem ao fechar o programa.
+A dictionary stores products by code, while a list records movements in order. The inventory starts empty and disappears when the program closes.
 
-- Produtos precisam de código e nome; códigos não se repetem.
-- Um produto começa com saldo zero. Entradas aumentam o saldo e saídas o reduzem.
-- Só são aceitas quantidades inteiras positivas. Uma saída acima do saldo não altera o estoque nem o histórico.
+- Every product has a unique code, a name, and an initial balance of zero.
+- Stock in increases the balance; stock out decreases it.
+- Quantities must be positive integers. A withdrawal above the balance leaves both the inventory and the history unchanged.
 
-**Exemplo:** nesta pasta, rode `py main.py`.
+Run `python main.py` in this folder:
 
-1. Opção `1`: cadastre o código `P01` com nome `Caneta`.
-2. Opção `2`: informe `P01` e registre a entrada de `5`.
-3. Opção `3`: informe `P01` e registre a saída de `2`.
-4. Opção `4`: confira `P01: Caneta | 3 un.`. A opção `5` mostra os dois movimentos.
+1. Choose `1` and register product `P01` with the name `Pen`.
+2. Choose `2`, enter `P01`, and add `5` units.
+3. Choose `3`, enter `P01`, and remove `2` units.
+4. Choose `4` and check for `P01: Pen | 3 units`. Option `5` shows both movements.
 
-**Testes:** `py -B -m unittest discover -s tests -v`. Em Linux ou macOS, substitua `py` por `python3`.
+Run the tests with `python -B -m unittest discover -s tests -v`. On Windows, use `py` if that is how you start Python.
 
-**Desafio:** crie uma opção de estoque baixo que liste apenas produtos com saldo menor que 3. Teste as quantidades 2 e 3 para verificar a diferença entre menor e menor ou igual.
+**Try it yourself:** Add a low-stock view showing products with fewer than three units. Test balances of two and three to check the boundary.

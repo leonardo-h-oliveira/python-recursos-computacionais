@@ -1,89 +1,89 @@
-"""Controle didático de estoque: guarda os dados só durante a sessão."""
+"""Track a sample inventory in memory for one terminal session."""
 
 
-def cadastrar_produto(estoque, codigo, nome):
-    if not codigo or not nome:
-        raise ValueError("Informe código e nome.")
-    if codigo in estoque:
-        raise ValueError("Esse código já existe.")
+def register_product(inventory, code, name):
+    if not code or not name:
+        raise ValueError("Enter a product code and name.")
+    if code in inventory:
+        raise ValueError("This product code already exists.")
 
-    estoque[codigo] = {"nome": nome, "quantidade": 0}
+    inventory[code] = {"name": name, "quantity": 0}
 
 
-def movimentar(estoque, historico, codigo, tipo, quantidade):
-    if codigo not in estoque:
-        raise ValueError("Produto não encontrado.")
-    if tipo not in ("entrada", "saida"):
-        raise ValueError("Movimento inválido.")
-    if type(quantidade) is not int or quantidade <= 0:
-        raise ValueError("A quantidade deve ser um inteiro maior que zero.")
+def record_movement(inventory, history, code, movement_type, quantity):
+    if code not in inventory:
+        raise ValueError("Product not found.")
+    if movement_type not in ("inbound", "outbound"):
+        raise ValueError("Invalid movement type.")
+    if type(quantity) is not int or quantity <= 0:
+        raise ValueError("Quantity must be a positive integer.")
 
-    produto = estoque[codigo]
-    saldo_anterior = produto["quantidade"]
-    if tipo == "entrada":
-        saldo = saldo_anterior + quantidade
+    product = inventory[code]
+    previous_balance = product["quantity"]
+    if movement_type == "inbound":
+        balance = previous_balance + quantity
     else:
-        if quantidade > saldo_anterior:
-            raise ValueError("Estoque insuficiente.")
-        saldo = saldo_anterior - quantidade
+        if quantity > previous_balance:
+            raise ValueError("Not enough stock.")
+        balance = previous_balance - quantity
 
-    produto["quantidade"] = saldo
-    historico.append(
-        {"codigo": codigo, "tipo": tipo, "quantidade": quantidade, "saldo": saldo}
+    product["quantity"] = balance
+    history.append(
+        {"code": code, "type": movement_type, "quantity": quantity, "balance": balance}
     )
-    return saldo
+    return balance
 
 
-def listar_estoque(estoque):
-    if not estoque:
-        print("Nenhum produto cadastrado.")
-    for codigo, produto in sorted(estoque.items()):
-        print(f"{codigo}: {produto['nome']} | {produto['quantidade']} un.")
+def list_inventory(inventory):
+    if not inventory:
+        print("No products registered.")
+    for code, product in sorted(inventory.items()):
+        print(f"{code}: {product['name']} | {product['quantity']} units")
 
 
-def listar_historico(historico):
-    if not historico:
-        print("Nenhum movimento registrado.")
-    for movimento in historico:
+def list_history(history):
+    if not history:
+        print("No stock movements recorded.")
+    for movement in history:
         print(
-            f"{movimento['codigo']} | {movimento['tipo']} | "
-            f"{movimento['quantidade']} un. | saldo: {movimento['saldo']} un."
+            f"{movement['code']} | {movement['type']} | "
+            f"{movement['quantity']} units | balance: {movement['balance']} units"
         )
 
 
 def main():
-    estoque = {}
-    historico = []
+    inventory = {}
+    history = []
 
     while True:
-        print("\n1 Cadastrar | 2 Entrada | 3 Saída | 4 Estoque | 5 Histórico | 0 Sair")
-        opcao = input("Opção: ").strip()
+        print("\n1 Register | 2 Stock in | 3 Stock out | 4 Inventory | 5 History | 0 Exit")
+        choice = input("Option: ").strip()
 
         try:
-            if opcao == "1":
-                codigo = input("Código: ").strip().upper()
-                nome = input("Nome: ").strip()
-                cadastrar_produto(estoque, codigo, nome)
-                print("Produto cadastrado.")
-            elif opcao in ("2", "3"):
-                codigo = input("Código: ").strip().upper()
+            if choice == "1":
+                code = input("Product code: ").strip().upper()
+                name = input("Product name: ").strip()
+                register_product(inventory, code, name)
+                print("Product registered.")
+            elif choice in ("2", "3"):
+                code = input("Product code: ").strip().upper()
                 try:
-                    quantidade = int(input("Quantidade inteira: ").strip())
+                    quantity = int(input("Whole-number quantity: ").strip())
                 except ValueError:
-                    raise ValueError("Digite uma quantidade inteira.") from None
-                tipo = "entrada" if opcao == "2" else "saida"
-                saldo = movimentar(estoque, historico, codigo, tipo, quantidade)
-                print(f"Movimento registrado. Saldo: {saldo} un.")
-            elif opcao == "4":
-                listar_estoque(estoque)
-            elif opcao == "5":
-                listar_historico(historico)
-            elif opcao == "0":
+                    raise ValueError("Enter a whole-number quantity.") from None
+                movement_type = "inbound" if choice == "2" else "outbound"
+                balance = record_movement(inventory, history, code, movement_type, quantity)
+                print(f"Movement recorded. Balance: {balance} units.")
+            elif choice == "4":
+                list_inventory(inventory)
+            elif choice == "5":
+                list_history(history)
+            elif choice == "0":
                 return
             else:
-                print("Opção inválida.")
-        except ValueError as erro:
-            print(f"Erro: {erro}")
+                print("Invalid option.")
+        except ValueError as error:
+            print(f"Error: {error}")
 
 
 if __name__ == "__main__":

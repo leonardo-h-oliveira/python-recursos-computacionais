@@ -1,30 +1,30 @@
-# Python Recursos Computacionais
+# Python Computational Resources
 
-Scripts e exemplos de Python das monitorias de **Recursos Computacionais I, II e III da UNIFAL-MG**. Os exercícios anteriores foram mantidos. As pastas `mini-...` contêm **projetos novos de estudo**, com dados fictícios, não atividades originais da monitoria.
+Python scripts and examples from tutoring for **Computational Resources I, II, and III at UNIFAL-MG**. The original Portuguese exercises and their paths are preserved. The `mini-...` folders contain newer practice projects with fictional data, not original tutoring assignments. Their public folder paths are unchanged.
 
-## Miniprojetos
+## Mini-projects
 
-| Tema | Projeto | O que praticar |
+| Topic | Project | What to practice |
 | --- | --- | --- |
-| Fundamentos | [Simulador de frete](01_fundamentos/mini-simulador-frete/) | Tipos numéricos, condicionais e validação |
-| Estruturas de dados | [Controle de estoque](02_estruturas_de_dados/mini-estoque/) | Dicionários, listas e movimentação de estoque |
-| Funções e módulos | [Rateio de despesas](03_funcoes_modularizacao/mini-rateio/) | Separar regras da interface e distribuir centavos |
-| Arquivos | [Registro de entregas](04_arquivos/mini-registro-entregas/) | Ler e escrever CSV e recuperar registros |
-| Exercícios resolvidos | [Boletim de uma turma](06_ecercicios_resolvidos/mini-boletim/) | Notas, frequência, condições e contagem |
-| Introdução a dados | [Análise de manutenção](07_intro_dados/mini-analise-manutencao/) | Validar CSV e agrupar eventos por máquina com Pandas |
+| Fundamentals | [Shipping Cost Simulator](01_fundamentos/mini-simulador-frete/) | Numeric types, conditionals, and input validation |
+| Data structures | [Inventory Tracker](02_estruturas_de_dados/mini-estoque/) | Dictionaries, lists, and inventory movements |
+| Functions and modules | [Bill Splitter](03_funcoes_modularizacao/mini-rateio/) | Separating program logic from the terminal and splitting integer cents |
+| Files | [Delivery Log](04_arquivos/mini-registro-entregas/) | Reading and appending CSV records |
+| Worked exercises | [Class Report Card](06_ecercicios_resolvidos/mini-boletim/) | Grade averages, attendance rules, and counting |
+| Introduction to data | [Maintenance Event Analysis](07_intro_dados/mini-analise-manutencao/) | Validating CSV input and grouping events with pandas |
 
-## Como rodar
+## Run the projects
 
-Abra a pasta de um projeto e siga o README dele. Os cinco primeiros usam apenas a biblioteca padrão. Para a análise de manutenção, instale as dependências no ambiente virtual indicado no README.
+Open a project folder and follow its README. The first five use only the Python standard library. Maintenance Event Analysis requires pandas, which you can install in a virtual environment using the instructions in its README.
 
-Para rodar as suítes a partir da raiz (a análise de manutenção é pulada se o Pandas não estiver no interpretador que executa o comando):
+Run all available suites from the repository root:
 
-```powershell
-py rodar_testes.py
+```text
+python run_tests.py
 ```
 
-Os projetos são independentes. Nenhum precisa de banco, conta externa ou dados reais.
+On Windows, use `py` if that is how you start Python. To run the maintenance suite, use the same interpreter where you installed pandas; otherwise the runner skips it. The projects run independently and do not require a database, an external account, or real data.
 
-## Como evoluir
+## Extend a project
 
-Escolha um projeto e implemente o desafio no fim do README dele. Comece pelo teste, confirme a mudança no terminal e descreva no seu PR o que mudou e como você conferiu.
+Choose a project and try the exercise at the end of its README. Write a test, verify the change in the terminal, and explain what you changed and how you verified it in a pull request.

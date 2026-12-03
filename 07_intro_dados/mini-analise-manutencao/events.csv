@@ -1,0 +1,10 @@
+machine,outcome,downtime_min
+Line A,normal,0
+Line A,failure,12
+Line A,normal,0
+Line A,failure,8
+Line B,normal,0
+Line B,normal,0
+Line B,failure,5
+Line C,normal,0
+Line C,normal,0
